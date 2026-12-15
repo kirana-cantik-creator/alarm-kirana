@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alarm Kirana</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge">KIRANA</span>
+        <p class="subtitle">Asisten Alarm Pagi &amp; Pengingat Harian</p>
+      </div>
+      <div class="clock-card">
+        <div id="live-clock" class="live-clock">00:00:00</div>
+        <div id="live-date" class="live-date">Memuat tanggal...</div>
+      </div>
+    </header>
+
+    <section class="card form-card">
+      <h2>Tambah Alarm Baru</h2>
+      <form id="alarm-form" class="alarm-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="alarm-time">Waktu Alarm</label>
+            <input type="time" id="alarm-time" required />
+          </div>
+          <div class="form-group">
+            <label for="alarm-label">Label / Catatan</label>
+            <input type="text" id="alarm-label" placeholder="Contoh: Bangun Pagi, Kuliah, olahraga" maxlength="50" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="alarm-tone">Nada / Suara Kirana</label>
+            <select id="alarm-tone">
+              <option value="kirana-voice">Sapaan Kirana (Suara TTS)</option>
+              <option value="chime">Nada Lembut (Chime)</option>
+              <option value="pulse">Nada Ritmis (Pulse)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="snooze-minutes">Durasi Snooze (Menit)</label>
+            <select id="snooze-minutes">
+              <option value="5" selected>5 Menit</option>
+              <option value="10">10 Menit</option>
+              <option value="15">15 Menit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Hari Berulang (Kosongkan untuk sekali bunyi)</label>
+          <div id="days-selector" class="days-selector">
+            <button type="button" class="day-btn" data-day="1">Sen</button>
+            <button type="button" class="day-btn" data-day="2">Sel</button>
+            <button type="button" class="day-btn" data-day="3">Rab</button>
+            <button type="button" class="day-btn" data-day="4">Kam</button>
+            <button type="button" class="day-btn" data-day="5">Jum</button>
+            <button type="button" class="day-btn" data-day="6">Sab</button>
+            <button type="button" class="day-btn" data-day="0">Min</button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="preview-sound-btn" class="btn btn-secondary">Tes Suara</button>
+          <button type="submit" class="btn btn-primary">Simpan Alarm</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Daftar Alarm</h2>
+        <span id="alarm-count" class="badge">0 Alarm</span>
+      </div>
+      <div id="alarm-list" class="alarm-list">
+        <p class="empty-state">Belum ada alarm tersimpan. Tambahkan alarm pertama kamu di atas.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Alarm Berbunyi -->
+  <div id="ring-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ring-title">
+    <div class="modal-content">
+      <p class="ring-tag">KIRANA ALARM</p>
+      <div id="ring-time" class="ring-time">06:00</div>
+      <h3 id="ring-title">Waktunya Bangun!</h3>
+      <p id="ring-message" class="ring-message">Halo, Kirana di sini. Selamat memulai hari!</p>
+      <div class="modal-actions">
+        <button type="button" id="snooze-btn" class="btn btn-secondary">Snooze</button>
+        <button type="button" id="dismiss-btn" class="btn btn-danger">Matikan Alarm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
